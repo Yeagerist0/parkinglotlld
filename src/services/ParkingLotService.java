@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class ParkingLotService {
@@ -26,7 +27,7 @@ public class ParkingLotService {
         this.levels         = levels;
         this.gates          = gates;
         this.pricingService = pricingService;
-        this.activeTickets  = new HashMap<>();
+        this.activeTickets  = new ConcurrentHashMap<>();
         this.ticketCounter  = new AtomicInteger(1);
     }
 
@@ -45,6 +46,9 @@ public class ParkingLotService {
      * @return Ticket (invoice) with parking details
      */
     public Ticket park(Vehicle vehicle, String entryTime, SlotType slotType, int gateId) {
+        if (vehicle == null) {
+            throw new IllegalArgumentException("Vehicle must not be null");
+        }
         EntryGate gate = gates.get(gateId);
         if (gate == null) {
             throw new IllegalArgumentException("Entry gate not found: " + gateId);
@@ -84,8 +88,8 @@ public class ParkingLotService {
      * @return Amount to pay
      */
     public int exit(Ticket ticket, String exitTime) {
-        if (!activeTickets.containsKey(ticket.getTicketId())) {
-            throw new IllegalArgumentException("Ticket not found or already exited: " + ticket.getTicketId());
+        if (ticket == null || !activeTickets.containsKey(ticket.getTicketId())) {
+            throw new IllegalArgumentException("Ticket not found or already exited");
         }
 
         LocalDateTime exitDateTime = LocalDateTime.parse(exitTime, FMT);

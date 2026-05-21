@@ -28,6 +28,9 @@ public class PricingService {
      * Calculates total charge. Partial hour is rounded up to next hour.
      */
     public int calculateCharge(SlotType slotType, long hours, long remainingMinutes) {
+        if (hours < 0 || remainingMinutes < 0) {
+            throw new IllegalArgumentException("Parking duration cannot be negative");
+        }
         long billableHours = hours + (remainingMinutes > 0 ? 1 : 0);
         if (billableHours == 0) billableHours = 1; // minimum 1 hour
         return (int) (getHourlyRate(slotType) * billableHours);
