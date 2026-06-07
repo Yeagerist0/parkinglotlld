@@ -49,7 +49,10 @@ public class Level {
      * Finds and occupies the nearest available slot for the given vehicle/gate.
      * Preferred type is tried first; if unavailable, larger types are considered.
      */
-    public Slot parkVehicle(VehicleType vehicleType, SlotType preferredType, int gateId) {
+    public synchronized Slot parkVehicle(VehicleType vehicleType, SlotType preferredType, int gateId) {
+        if (vehicleType == null || preferredType == null) {
+            throw new IllegalArgumentException("vehicleType and preferredType are required");
+        }
         List<SlotType> compatible = compatibleSlots(vehicleType, preferredType);
 
         // filter to compatible types that are >= preferred size (no downgrade)
@@ -58,6 +61,10 @@ public class Level {
         for (SlotType st : compatible) {
             if (st == preferredType) reached = true;
             if (reached) eligible.add(st);
+        }
+        if (eligible.isEmpty()) {
+            throw new NoSlotAvailableException(
+                vehicleType + " cannot fit in preferred slot type " + preferredType);
         }
 
         Map<Integer, Integer> distMap = gateSlotDistances.getOrDefault(gateId, Collections.emptyMap());
@@ -86,7 +93,7 @@ public class Level {
         return nearest;
     }
 
-    public boolean releaseSlot(int slotId) {
+    public synchronized boolean releaseSlot(int slotId) {
         Slot slot = slots.get(slotId);
         if (slot != null && slot.isOccupied()) {
             slot.release();
