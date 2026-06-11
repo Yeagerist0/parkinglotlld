@@ -84,6 +84,9 @@ public class ParkingLotFactory {
 
     /** Assembles ParkingLotService from Config — zero `new` calls in caller code. */
     public static ParkingLotService create(Config config) {
+        if (config == null || config.numLevels <= 0) {
+            throw new IllegalArgumentException("Parking lot config must define at least 1 level");
+        }
         // build gates
         Map<Integer, EntryGate> gateMap = new LinkedHashMap<>();
         for (Map.Entry<Integer, String> e : config.gates.entrySet()) {
