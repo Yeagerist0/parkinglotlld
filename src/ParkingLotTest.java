@@ -1,10 +1,16 @@
 import enums.SlotType;
 import enums.VehicleType;
+import exceptions.NoSlotAvailableException;
 import factory.ParkingLotFactory;
+import models.Level;
+import models.Slot;
 import models.Ticket;
 import models.Vehicle;
 import services.ParkingLotService;
 import services.PricingService;
+
+import java.util.List;
+import java.util.Map;
 
 public class ParkingLotTest {
     public static void main(String[] args) {
@@ -53,6 +59,34 @@ public class ParkingLotTest {
             threwNeg = true;
         }
         assert threwNeg : "Expected IllegalArgumentException on negative duration";
+
+        // Cars cannot downgrade into SMALL slots
+        boolean threwSmallCar = false;
+        try {
+            lot.park(Vehicle.create("KA02CD9999", VehicleType.CAR, "Bob"),
+                     "2026-06-11 10:00", SlotType.SMALL, 1);
+        } catch (IllegalArgumentException expected) {
+            threwSmallCar = true;
+        }
+        assert threwSmallCar : "Expected IllegalArgumentException when car requests SMALL slot";
+
+        boolean threwLevelMismatch = false;
+        Level lvl = Level.create(1, List.of(Slot.create(1, SlotType.SMALL)), Map.of());
+        try {
+            lvl.parkVehicle(VehicleType.CAR, SlotType.SMALL, 1);
+        } catch (NoSlotAvailableException expected) {
+            threwLevelMismatch = true;
+        }
+        assert threwLevelMismatch : "Expected NoSlotAvailableException on direct Level.parkVehicle mismatch";
+
+        // Factory rejects zero-level config
+        boolean threwZeroLevels = false;
+        try {
+            ParkingLotFactory.create(ParkingLotFactory.Config.builder().numLevels(0).build());
+        } catch (IllegalArgumentException expected) {
+            threwZeroLevels = true;
+        }
+        assert threwZeroLevels : "Expected IllegalArgumentException for zero-level lot config";
 
         System.out.println("ParkingLotTest passed.");
     }
