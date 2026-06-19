@@ -8,6 +8,9 @@ public class Slot {
     private boolean isOccupied;
 
     private Slot(int slotId, SlotType slotType) {
+        if (slotId <= 0 || slotType == null) {
+            throw new IllegalArgumentException("slotId must be positive and slotType must not be null");
+        }
         this.slotId    = slotId;
         this.slotType  = slotType;
         this.isOccupied = false;
