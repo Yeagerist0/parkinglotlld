@@ -18,6 +18,9 @@ public class Ticket {
 
     private Ticket(String ticketId, Vehicle vehicle, int levelNumber, Slot slot,
                    EntryGate entryGate, LocalDateTime entryTime, SlotType slotType) {
+        if (ticketId == null || ticketId.isBlank() || vehicle == null || slot == null || entryTime == null) {
+            throw new IllegalArgumentException("Ticket requires ticketId, vehicle, slot, and entryTime");
+        }
         this.ticketId    = ticketId;
         this.vehicle     = vehicle;
         this.levelNumber = levelNumber;
