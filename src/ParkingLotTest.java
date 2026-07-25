@@ -2,6 +2,7 @@ import enums.SlotType;
 import enums.VehicleType;
 import exceptions.NoSlotAvailableException;
 import factory.ParkingLotFactory;
+import models.EntryGate;
 import models.Level;
 import models.Slot;
 import models.Ticket;
@@ -87,6 +88,24 @@ public class ParkingLotTest {
             threwZeroLevels = true;
         }
         assert threwZeroLevels : "Expected IllegalArgumentException for zero-level lot config";
+
+        // Minimum 1-hour charge and EntryGate validation
+        assert PricingService.create().calculateCharge(SlotType.MEDIUM, 0, 0) == 40;
+        boolean threwNullRate = false;
+        try {
+            PricingService.create().getHourlyRate(null);
+        } catch (IllegalArgumentException expected) {
+            threwNullRate = true;
+        }
+        assert threwNullRate : "Expected IllegalArgumentException for null SlotType";
+
+        boolean threwGate = false;
+        try {
+            EntryGate.create(0, "Gate");
+        } catch (IllegalArgumentException expected) {
+            threwGate = true;
+        }
+        assert threwGate : "Expected IllegalArgumentException for invalid gateId";
 
         System.out.println("ParkingLotTest passed.");
     }
