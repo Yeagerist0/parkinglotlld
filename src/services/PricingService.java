@@ -16,6 +16,9 @@ public class PricingService {
     }
 
     public int getHourlyRate(SlotType slotType) {
+        if (slotType == null) {
+            throw new IllegalArgumentException("SlotType must not be null");
+        }
         switch (slotType) {
             case SMALL:  return SMALL_RATE;
             case MEDIUM: return MEDIUM_RATE;
