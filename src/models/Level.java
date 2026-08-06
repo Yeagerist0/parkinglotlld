@@ -29,6 +29,22 @@ public class Level {
 
     public int getLevelNumber() { return levelNumber; }
 
+    public synchronized int availableCount(SlotType type) {
+        int count = 0;
+        for (Slot s : slots.values()) {
+            if (!s.isOccupied() && s.getSlotType() == type) count++;
+        }
+        return count;
+    }
+
+    public synchronized int totalAvailableCount() {
+        int count = 0;
+        for (Slot s : slots.values()) {
+            if (!s.isOccupied()) count++;
+        }
+        return count;
+    }
+
     /**
      * Returns compatible slot types for a vehicle type.
      * Small vehicle (bike)  -> SMALL, MEDIUM, LARGE
