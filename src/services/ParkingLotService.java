@@ -132,6 +132,16 @@ public class ParkingLotService {
     }
 
     // A small vehicle cannot be assigned a slot smaller than itself
+    public int getAvailableCount(SlotType type) {
+        int sum = 0;
+        for (Level l : levels) sum += l.availableCount(type);
+        return sum;
+    }
+
+    public int getActiveTicketCount() {
+        return activeTickets.size();
+    }
+
     private void validateSlotTypeForVehicle(VehicleType vehicleType, SlotType slotType) {
         if (vehicleType == VehicleType.CAR && slotType == SlotType.SMALL) {
             throw new IllegalArgumentException("CAR cannot be assigned a SMALL slot.");
