@@ -55,6 +55,9 @@ public class ParkingLotService {
         }
 
         validateSlotTypeForVehicle(vehicle.getVehicleType(), slotType);
+        if (hasActivePlate(vehicle.getRegistrationNumber())) {
+            throw new IllegalStateException("Vehicle already parked: " + vehicle.getRegistrationNumber());
+        }
 
         LocalDateTime entryDateTime = LocalDateTime.parse(entryTime, FMT);
 
@@ -136,6 +139,14 @@ public class ParkingLotService {
         int sum = 0;
         for (Level l : levels) sum += l.availableCount(type);
         return sum;
+    }
+
+    public boolean hasActivePlate(String licensePlate) {
+        if (licensePlate == null) return false;
+        for (Ticket t : activeTickets.values()) {
+            if (t.getVehicle().getRegistrationNumber().equalsIgnoreCase(licensePlate.trim())) return true;
+        }
+        return false;
     }
 
     public int getActiveTicketCount() {
