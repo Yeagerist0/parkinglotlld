@@ -149,6 +149,17 @@ public class ParkingLotService {
         return false;
     }
 
+    public int estimateCharge(Ticket ticket, String exitTime) {
+        if (ticket == null) throw new IllegalArgumentException("Ticket required");
+        LocalDateTime exitDateTime = LocalDateTime.parse(exitTime, FMT);
+        LocalDateTime entryDateTime = ticket.getEntryTime();
+        if (exitDateTime.isBefore(entryDateTime)) {
+            throw new IllegalArgumentException("Exit time cannot be before entry time.");
+        }
+        long totalMinutes = ChronoUnit.MINUTES.between(entryDateTime, exitDateTime);
+        return pricingService.calculateCharge(ticket.getSlotType(), totalMinutes / 60, totalMinutes % 60);
+    }
+
     public int getActiveTicketCount() {
         return activeTickets.size();
     }
