@@ -95,18 +95,12 @@ public class ParkingLotService {
             throw new IllegalArgumentException("Ticket not found or already exited");
         }
 
+        int amount = estimateCharge(ticket, exitTime);
         LocalDateTime exitDateTime = LocalDateTime.parse(exitTime, FMT);
         LocalDateTime entryDateTime = ticket.getEntryTime();
-
-        if (exitDateTime.isBefore(entryDateTime)) {
-            throw new IllegalArgumentException("Exit time cannot be before entry time.");
-        }
-
-        long totalMinutes    = ChronoUnit.MINUTES.between(entryDateTime, exitDateTime);
-        long hours           = totalMinutes / 60;
+        long totalMinutes = ChronoUnit.MINUTES.between(entryDateTime, exitDateTime);
+        long hours = totalMinutes / 60;
         long remainingMinutes = totalMinutes % 60;
-
-        int amount = pricingService.calculateCharge(ticket.getSlotType(), hours, remainingMinutes);
 
         // release the slot
         for (Level level : levels) {
