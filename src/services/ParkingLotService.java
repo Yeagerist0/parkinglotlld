@@ -154,6 +154,10 @@ public class ParkingLotService {
         return pricingService.calculateCharge(ticket.getSlotType(), totalMinutes / 60, totalMinutes % 60);
     }
 
+    public Ticket getActiveTicket(String ticketId) {
+        return activeTickets.get(ticketId);
+    }
+
     public int getActiveTicketCount() {
         return activeTickets.size();
     }
