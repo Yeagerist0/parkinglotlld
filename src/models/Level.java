@@ -110,6 +110,7 @@ public class Level {
     }
 
     public synchronized boolean releaseSlot(int slotId) {
+        if (slotId <= 0) return false;
         Slot slot = slots.get(slotId);
         if (slot != null && slot.isOccupied()) {
             slot.release();
