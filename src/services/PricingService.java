@@ -15,6 +15,10 @@ public class PricingService {
         return new PricingService();
     }
 
+    public int calculateLostTicketFee(SlotType slotType) {
+        return getHourlyRate(slotType) * 24;
+    }
+
     public int getHourlyRate(SlotType slotType) {
         if (slotType == null) {
             throw new IllegalArgumentException("SlotType must not be null");
