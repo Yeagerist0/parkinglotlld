@@ -46,8 +46,8 @@ public class ParkingLotService {
      * @return Ticket (invoice) with parking details
      */
     public Ticket park(Vehicle vehicle, String entryTime, SlotType slotType, int gateId) {
-        if (vehicle == null) {
-            throw new IllegalArgumentException("Vehicle must not be null");
+        if (vehicle == null || entryTime == null || entryTime.isBlank()) {
+            throw new IllegalArgumentException("Vehicle and entryTime must not be null or blank");
         }
         EntryGate gate = gates.get(gateId);
         if (gate == null) {
