@@ -158,6 +158,14 @@ public class ParkingLotService {
         return activeTickets.get(ticketId);
     }
 
+    public Map<SlotType, Integer> getOccupancySnapshot() {
+        Map<SlotType, Integer> snap = new EnumMap<>(SlotType.class);
+        for (SlotType st : SlotType.values()) {
+            snap.put(st, getAvailableCount(st));
+        }
+        return Collections.unmodifiableMap(snap);
+    }
+
     public int getActiveTicketCount() {
         return activeTickets.size();
     }
