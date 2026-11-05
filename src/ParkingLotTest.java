@@ -107,6 +107,10 @@ public class ParkingLotTest {
         }
         assert threwGate : "Expected IllegalArgumentException for invalid gateId";
 
+        assert lot.getAvailableCount(SlotType.SMALL) == 1;
+        assert lot.getAvailableCount(SlotType.LARGE) == 1;
+        assert lot.getActiveTicketCount() == 0;
+
         System.out.println("ParkingLotTest passed.");
     }
 }
