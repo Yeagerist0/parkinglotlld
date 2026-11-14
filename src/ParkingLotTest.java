@@ -111,6 +111,12 @@ public class ParkingLotTest {
         assert lot.getAvailableCount(SlotType.LARGE) == 1;
         assert lot.getActiveTicketCount() == 0;
 
+        Ticket tBike = lot.park(Vehicle.create("KA03XY1111", VehicleType.BIKE, "Eve"), "2026-08-01 09:00", SlotType.SMALL, 1);
+        assert lot.hasActivePlate("ka03xy1111") && lot.getActiveTicket(tBike.getTicketId()) != null;
+        boolean threwDupPlate = false;
+        try { lot.park(Vehicle.create("KA03XY1111", VehicleType.BIKE, "Eve"), "2026-08-01 09:05", SlotType.LARGE, 1); } catch (IllegalStateException e) { threwDupPlate = true; }
+        assert threwDupPlate : "Expected IllegalStateException for duplicate active plate";
+
         System.out.println("ParkingLotTest passed.");
     }
 }
