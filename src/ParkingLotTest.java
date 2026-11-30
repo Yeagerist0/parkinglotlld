@@ -122,6 +122,11 @@ public class ParkingLotTest {
         lot.exit(tBike, "2026-08-01 10:30");
         assert lot.getActiveTicketCount() == 0;
 
+        assert PricingService.create().calculateLostTicketFee(SlotType.LARGE) == 1920;
+        boolean threwBusMedium = false;
+        try { lot.park(Vehicle.create("KA04BB0001", VehicleType.BUS, "BusCo"), "2026-09-01 08:00", SlotType.MEDIUM, 1); } catch (IllegalArgumentException e) { threwBusMedium = true; }
+        assert threwBusMedium : "Expected IllegalArgumentException for BUS in MEDIUM slot";
+
         System.out.println("ParkingLotTest passed.");
     }
 }
