@@ -127,6 +127,9 @@ public class ParkingLotTest {
         try { lot.park(Vehicle.create("KA04BB0001", VehicleType.BUS, "BusCo"), "2026-09-01 08:00", SlotType.MEDIUM, 1); } catch (IllegalArgumentException e) { threwBusMedium = true; }
         assert threwBusMedium : "Expected IllegalArgumentException for BUS in MEDIUM slot";
 
+        assert lot.getOccupancySnapshot().get(SlotType.SMALL) == 1;
+        assert Level.create(1, List.of(), Map.of()).releaseSlot(-1) == false;
+
         System.out.println("ParkingLotTest passed.");
     }
 }
